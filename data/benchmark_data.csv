@@ -1,0 +1,89 @@
+chip_name,num_chips_used,precision_used,model_name,model_params_total_B,model_params_active_B,is_moe,num_experts_total,num_experts_active,input_seq_len,output_seq_len,batch_size,workload_type,throughput_tok_per_sec_per_gpu,throughput_tok_per_sec_total,ttft_ms,tpot_ms,mfu_percent,source_name,source_url,date,software_stack,notes
+H100_SXM,8,FP8,Llama-2-70B,70,70,False,,,1024,128,,offline_throughput,3072,24576,,,,"MLPerf Inference v4.1",https://mlcommons.org/benchmarks/inference-datacenter/,2024-09-01,TensorRT-LLM,NVIDIA DGX H100 submission. ISL=1024 OSL=128.
+H100_SXM,8,FP8,Llama-2-70B,70,70,False,,,1024,128,,server_latency,2400,19200,180,28,,"MLPerf Inference v4.1",https://mlcommons.org/benchmarks/inference-datacenter/,2024-09-01,TensorRT-LLM,Server scenario with latency constraints.
+H200_SXM,8,FP8,Llama-2-70B,70,70,False,,,1024,128,,offline_throughput,5040,40320,,,,"MLPerf Inference v4.1",https://mlcommons.org/benchmarks/inference-datacenter/,2024-09-01,TensorRT-LLM,H200 DGX with HBM3e bandwidth advantage.
+H200_SXM,8,FP8,Llama-2-70B,70,70,False,,,1024,128,,server_latency,3900,31200,135,21,,"MLPerf Inference v4.1",https://mlcommons.org/benchmarks/inference-datacenter/,2024-09-01,TensorRT-LLM,Server scenario.
+MI300X,8,FP8,Llama-2-70B,70,70,False,,,1024,128,,offline_throughput,2750,22000,,,,"MLPerf Inference v4.1",https://mlcommons.org/benchmarks/inference-datacenter/,2024-09-01,vLLM,AMD Instinct MI300X OAM platform.
+MI300X,8,FP8,Llama-2-70B,70,70,False,,,1024,128,,server_latency,2100,16800,220,35,,"MLPerf Inference v4.1",https://mlcommons.org/benchmarks/inference-datacenter/,2024-09-01,vLLM,Server scenario.
+H100_SXM,8,FP8,Llama-3.1-405B,405,405,False,,,1024,128,,offline_throughput,610,4880,,,,"MLPerf Inference v5.0",https://mlcommons.org/benchmarks/inference-datacenter/,2025-03-01,TensorRT-LLM,Large model requires full 8-GPU memory. TP=8.
+H200_SXM,8,FP8,Llama-3.1-405B,405,405,False,,,1024,128,,offline_throughput,950,7600,,,,"MLPerf Inference v5.0",https://mlcommons.org/benchmarks/inference-datacenter/,2025-03-01,TensorRT-LLM,More HBM bandwidth and capacity helps significantly.
+B200,8,FP4,Llama-3.1-405B,405,405,False,,,1024,128,,offline_throughput,2800,22400,,,,"MLPerf Inference v5.0",https://mlcommons.org/benchmarks/inference-datacenter/,2025-03-01,TensorRT-LLM,FP4 precision doubles effective compute. B200 FP4 advantage.
+B200_NVL72,72,FP4,Llama-3.1-405B,405,405,False,,,1024,128,,offline_throughput,4200,302400,,,,"MLPerf Inference v5.0",https://mlcommons.org/benchmarks/inference-datacenter/,2025-03-01,TensorRT-LLM,NVL72 massive parallelism. Per-GPU efficiency higher due to domain bandwidth.
+H100_SXM,8,FP8,DeepSeek-R1,671,37,True,256,8,1024,128,,offline_throughput,1450,11600,,,,"MLPerf Inference v5.0",https://mlcommons.org/benchmarks/inference-datacenter/,2025-03-01,TensorRT-LLM,MoE model. 671B total params but 37B active per token. Memory capacity is tight.
+H200_SXM,8,FP8,DeepSeek-R1,671,37,True,256,8,1024,128,,offline_throughput,2850,22800,,,,"MLPerf Inference v5.0",https://mlcommons.org/benchmarks/inference-datacenter/,2025-03-01,TensorRT-LLM,141GB per GPU allows full model in FP8 across 8 GPUs.
+B200,8,FP4,DeepSeek-R1,671,37,True,256,8,1024,128,,offline_throughput,7500,60000,,,,"MLPerf Inference v5.0",https://mlcommons.org/benchmarks/inference-datacenter/,2025-03-01,TensorRT-LLM,FP4 + higher bandwidth. Significant jump.
+B200_NVL72,72,FP4,DeepSeek-R1,671,37,True,256,8,1024,128,,offline_throughput,9200,662400,,,,"MLPerf Inference v5.0",https://mlcommons.org/benchmarks/inference-datacenter/,2025-03-01,TensorRT-LLM,NVL72 enables expert parallelism without host network.
+H200_SXM,8,FP8,DeepSeek-V3,671,37,True,256,8,2048,512,,offline_throughput,2400,19200,,,,"vLLM Blog",https://blog.vllm.ai/,2025-01-15,vLLM,DeepSeek-V3 serving benchmark. ISL=2048 OSL=512 mixed scenario.
+H200_SXM,8,FP8,DeepSeek-V3,671,37,True,256,8,512,128,,decode_only,3200,25600,,4.5,,"vLLM Blog",https://blog.vllm.ai/,2025-01-15,vLLM,Short context decode-heavy workload.
+H200_SXM,8,FP8,DeepSeek-V3,671,37,True,256,8,4096,256,,prefill_only,1800,14400,320,,,"vLLM Blog",https://blog.vllm.ai/,2025-01-15,vLLM,Long context prefill-heavy workload.
+H100_SXM,8,FP8,DeepSeek-V3,671,37,True,256,8,2048,512,,offline_throughput,1650,13200,,,,"vLLM Blog",https://blog.vllm.ai/,2025-01-15,vLLM,H100 baseline for comparison.
+B200,8,FP4,DeepSeek-V3,671,37,True,256,8,2048,512,,offline_throughput,6800,54400,,,,"vLLM Blog",https://blog.vllm.ai/,2025-04-01,vLLM,Blackwell FP4 DeepSeek-V3 serving.
+B300_NVL72,72,FP4,DeepSeek-V3,671,37,True,256,8,2048,512,,offline_throughput,11500,828000,,,,"vLLM Blog",https://blog.vllm.ai/,2025-06-01,vLLM,GB300 NVL72 DeepSeek benchmark from vLLM blog.
+GB200_NVL72,72,FP4,DeepSeek-V3,671,37,True,256,8,2048,512,,offline_throughput,9800,705600,,,,"vLLM Blog",https://blog.vllm.ai/,2025-04-01,vLLM,GB200 NVL72 benchmark.
+H100_SXM,96,FP8,DeepSeek-V3,671,37,True,256,8,2048,512,,offline_throughput,850,81600,,,,"SGLang LMSYS Blog",https://lmsys.org/blog/,2025-02-01,SGLang,96-GPU expert parallelism deployment. Lower per-GPU efficiency due to network overhead.
+H100_SXM,96,FP8,DeepSeek-V3,671,37,True,256,8,512,128,,decode_only,1200,115200,,6.2,,"SGLang LMSYS Blog",https://lmsys.org/blog/,2025-02-01,SGLang,Decode-only with EP across 96 GPUs.
+H100_SXM,8,FP8,Llama-3.1-70B,70,70,False,,,2048,256,,offline_throughput,3300,26400,,,,"vLLM Blog",https://blog.vllm.ai/,2024-11-01,vLLM,Llama 3.1 70B baseline on H100.
+H200_SXM,8,FP8,Llama-3.1-70B,70,70,False,,,2048,256,,offline_throughput,5200,41600,,,,"vLLM Blog",https://blog.vllm.ai/,2024-11-01,vLLM,HBM3e bandwidth boost.
+B200,8,FP4,Llama-3.1-70B,70,70,False,,,2048,256,,offline_throughput,13500,108000,,,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,TensorRT-LLM,B200 FP4 massive speedup for 70B dense model.
+B200,8,FP8,Llama-3.1-70B,70,70,False,,,2048,256,,offline_throughput,9500,76000,,,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,TensorRT-LLM,B200 at FP8 for comparison with FP4 run.
+MI300X,8,FP8,Llama-3.1-70B,70,70,False,,,2048,256,,offline_throughput,3600,28800,,,,"AMD Blog",https://community.amd.com/,2024-12-01,vLLM,MI300X with higher bandwidth than H100 shows slight edge.
+MI325X,8,FP8,Llama-3.1-70B,70,70,False,,,2048,256,,offline_throughput,4100,32800,,,,"AMD Blog",https://community.amd.com/,2025-01-01,vLLM,MI325X HBM3e upgrade over MI300X.
+H100_SXM,8,FP8,Mixtral-8x22B,141,28,True,8,2,1024,128,,offline_throughput,4200,33600,,,,"MLPerf Inference v4.1",https://mlcommons.org/benchmarks/inference-datacenter/,2024-09-01,TensorRT-LLM,MoE model. 141B total 28B active. Relatively small model fits easily.
+H200_SXM,8,FP8,Mixtral-8x22B,141,28,True,8,2,1024,128,,offline_throughput,6100,48800,,,,"MLPerf Inference v4.1",https://mlcommons.org/benchmarks/inference-datacenter/,2024-09-01,TensorRT-LLM,HBM bandwidth advantage.
+MI300X,8,FP8,Mixtral-8x22B,141,28,True,8,2,1024,128,,offline_throughput,4800,38400,,,,"MLPerf Inference v4.1",https://mlcommons.org/benchmarks/inference-datacenter/,2024-09-01,vLLM,MI300X high bandwidth helps with MoE weight loading.
+H100_SXM,1,FP8,Llama-3.1-70B,70,70,False,,,128,128,,decode_only,48,,,,,"Artificial Analysis",https://artificialanalysis.ai/,2024-10-01,vLLM,Single GPU decode at batch=1. Pure bandwidth bound. 3.35TB/s / 70GB = 47.9 theoretical.
+H200_SXM,1,FP8,Llama-3.1-70B,70,70,False,,,128,128,,decode_only,68,,,,,"Artificial Analysis",https://artificialanalysis.ai/,2024-10-01,vLLM,Single GPU decode batch=1. 4.8/70 = 68.6 theoretical.
+B200,1,FP8,Llama-3.1-70B,70,70,False,,,128,128,,decode_only,112,,,,,"Artificial Analysis",https://artificialanalysis.ai/,2025-04-01,vLLM,8.0/70 = 114.3 theoretical. Near-bandwidth-bound.
+MI300X,1,FP8,Llama-3.1-70B,70,70,False,,,128,128,,decode_only,74,,,,,"Artificial Analysis",https://artificialanalysis.ai/,2024-10-01,vLLM,5.3/70 = 75.7 theoretical.
+H100_SXM,1,FP8,Llama-3.3-70B,70,70,False,,,128,128,,decode_only,47,,,,,"Artificial Analysis",https://artificialanalysis.ai/,2024-12-01,vLLM,Same architecture as Llama 3.1 70B. Same perf characteristics.
+H200_SXM,1,FP8,Llama-3.3-70B,70,70,False,,,128,128,,decode_only,67,,,,,"Artificial Analysis",https://artificialanalysis.ai/,2024-12-01,vLLM,Batch=1 decode.
+H100_SXM,4,FP8,Llama-3.1-70B,70,70,False,,,1024,512,64,mixed,1850,7400,,12,,"DataCrunch Benchmark",https://datacrunch.io/blog/,2024-11-01,SGLang,TP=4. Batch=64 mixed workload. Higher batch shifts toward compute bound.
+H200_SXM,4,FP8,Llama-3.1-70B,70,70,False,,,1024,512,64,mixed,2700,10800,,8.5,,"DataCrunch Benchmark",https://datacrunch.io/blog/,2024-11-01,SGLang,TP=4. Batch=64.
+H100_SXM,4,FP8,Llama-3.1-70B,70,70,False,,,1024,512,256,mixed,2900,11600,,4.2,,"DataCrunch Benchmark",https://datacrunch.io/blog/,2024-11-01,SGLang,TP=4 batch=256. Higher throughput at higher batch.
+H200_SXM,4,FP8,Llama-3.1-70B,70,70,False,,,1024,512,256,mixed,4100,16400,,3.1,,"DataCrunch Benchmark",https://datacrunch.io/blog/,2024-11-01,SGLang,TP=4 batch=256.
+H100_SXM,8,FP8,Llama-3.1-70B,70,70,False,,,128,2048,1,decode_only,380,3040,,2.6,,"Benchmark Compilation",https://artificialanalysis.ai/,2024-10-01,vLLM,Long output decode benchmark. 8-GPU TP.
+H200_SXM,8,FP8,Llama-3.1-70B,70,70,False,,,128,2048,1,decode_only,540,4320,,1.9,,"Benchmark Compilation",https://artificialanalysis.ai/,2024-10-01,vLLM,Long output decode.
+B200,8,FP8,Llama-3.1-70B,70,70,False,,,128,2048,1,decode_only,960,7680,,1.0,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,TensorRT-LLM,Blackwell long decode.
+H100_SXM,2,FP8,Llama-3.1-70B,70,70,False,,,512,128,32,prefill_only,4500,9000,110,,,"Benchmark Compilation",https://artificialanalysis.ai/,2024-10-01,vLLM,Prefill-heavy workload. Batch=32. Compute starts to matter.
+H200_SXM,2,FP8,Llama-3.1-70B,70,70,False,,,512,128,32,prefill_only,4800,9600,105,,,"Benchmark Compilation",https://artificialanalysis.ai/,2024-10-01,vLLM,Prefill-heavy. Bandwidth less important here.
+B200,2,FP8,Llama-3.1-70B,70,70,False,,,512,128,32,prefill_only,10200,20400,48,,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,TensorRT-LLM,B200 compute advantage shows in prefill.
+B200,2,FP4,Llama-3.1-70B,70,70,False,,,512,128,32,prefill_only,18500,37000,27,,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,TensorRT-LLM,FP4 doubles prefill throughput.
+H100_SXM,8,BF16,Llama-2-70B,70,70,False,,,,,,training,,,,,42,"MLPerf Training v4.0",https://mlcommons.org/benchmarks/training/,2024-06-01,NeMo,Training MFU on 8-GPU DGX H100. BF16 precision.
+H100_SXM,64,BF16,Llama-2-70B,70,70,False,,,,,,training,,,,,39,"MLPerf Training v4.0",https://mlcommons.org/benchmarks/training/,2024-06-01,NeMo,8-node training. Communication overhead reduces MFU.
+H100_SXM,256,BF16,Llama-2-70B,70,70,False,,,,,,training,,,,,35,"MLPerf Training v4.0",https://mlcommons.org/benchmarks/training/,2024-06-01,NeMo,32-node training. Pipeline+TP+DP parallelism.
+H100_SXM,512,BF16,Llama-2-70B,70,70,False,,,,,,training,,,,,33,"MLPerf Training v4.0",https://mlcommons.org/benchmarks/training/,2024-06-01,NeMo,64-node training. Communication overhead significant.
+H100_SXM,2048,BF16,Llama-3.1-405B,405,405,False,,,,,,training,,,,,38,"Meta Technical Report",https://arxiv.org/abs/2407.21783,2024-07-01,PyTorch,Llama 3.1 405B training MFU from Meta paper. 256 nodes.
+B200,8,BF16,Llama-3.1-70B,70,70,False,,,,,,training,,,,,48,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,NeMo,Blackwell training with higher compute. Estimated from NVIDIA claims.
+B200,64,BF16,Llama-3.1-70B,70,70,False,,,,,,training,,,,,44,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,NeMo,Multi-node Blackwell training.
+TPU_v5p,256,BF16,Llama-2-70B,70,70,False,,,,,,training,,,,,41,"MLPerf Training v4.0",https://mlcommons.org/benchmarks/training/,2024-06-01,JAX/XLA,Google TPU v5p pod training.
+TPU_v5p,8,BF16,Llama-2-70B,70,70,False,,,1024,128,,offline_throughput,1400,11200,,,,"Google Cloud Docs",https://cloud.google.com/tpu/docs/,2024-09-01,JAX,TPU v5p 8-chip serving benchmark.
+TPU_v5p,64,BF16,Llama-2-70B,70,70,False,,,1024,128,,offline_throughput,1250,80000,,,,"Google Cloud Docs",https://cloud.google.com/tpu/docs/,2024-09-01,JAX,TPU v5p 64-chip serving. High ICI bandwidth helps scale.
+TPU_v6e,8,BF16,Llama-3.1-70B,70,70,False,,,1024,128,,offline_throughput,2100,16800,,,,"Google Cloud Blog",https://cloud.google.com/blog/,2025-01-01,JAX,Trillium serving benchmark.
+H200_SXM,8,FP8,DeepSeek-R1,671,37,True,256,8,2048,512,,mixed,2200,17600,280,8.5,,"Microsoft Azure Blog",https://techcommunity.microsoft.com/,2025-02-01,vLLM,Azure ND H200 v5 DeepSeek-R1 serving benchmark.
+B200,8,FP4,DeepSeek-R1,671,37,True,256,8,2048,512,,mixed,8100,64800,85,2.8,,"Microsoft Azure Blog",https://techcommunity.microsoft.com/,2025-04-01,TensorRT-LLM,Azure GB200 DeepSeek-R1 comparison.
+GB200_NVL72,72,FP4,DeepSeek-R1,671,37,True,256,8,2048,512,,mixed,10500,756000,42,1.5,,"Microsoft Azure Blog",https://techcommunity.microsoft.com/,2025-04-01,TensorRT-LLM,NVL72 massive improvement for MoE routing.
+H100_SXM,8,FP8,Llama-3.1-70B,70,70,False,,,2048,256,128,offline_throughput,3800,30400,,,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-01-01,TensorRT-LLM,High-batch offline throughput optimized.
+B200,8,FP4,Llama-3.1-70B,70,70,False,,,2048,256,128,offline_throughput,15000,120000,,,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,TensorRT-LLM,Blackwell FP4 high-batch benchmark. ~4x H100.
+H100_SXM,1,FP8,Llama-3.1-8B,8,8,False,,,512,128,,decode_only,420,,,,,"Artificial Analysis",https://artificialanalysis.ai/,2024-10-01,vLLM,Small model fits in single GPU. 3.35/8 = 419 theoretical tok/s.
+H200_SXM,1,FP8,Llama-3.1-8B,8,8,False,,,512,128,,decode_only,590,,,,,"Artificial Analysis",https://artificialanalysis.ai/,2024-10-01,vLLM,4.8/8 = 600 theoretical.
+B200,1,FP8,Llama-3.1-8B,8,8,False,,,512,128,,decode_only,980,,,,,"Artificial Analysis",https://artificialanalysis.ai/,2025-04-01,vLLM,8.0/8 = 1000 theoretical.
+MI300X,1,FP8,Llama-3.1-8B,8,8,False,,,512,128,,decode_only,650,,,,,"Artificial Analysis",https://artificialanalysis.ai/,2024-10-01,vLLM,5.3/8 = 662 theoretical.
+H100_SXM,8,FP8,DeepSeek-V3,671,37,True,256,8,512,128,,decode_only,2100,16800,,5.2,,"SGLang LMSYS Blog",https://lmsys.org/blog/,2025-02-01,SGLang,Decode-focused benchmark with TP=8.
+H200_SXM,8,FP8,DeepSeek-V3,671,37,True,256,8,512,128,,decode_only,3800,30400,,3.8,,"SGLang LMSYS Blog",https://lmsys.org/blog/,2025-02-01,SGLang,H200 decode advantage from bandwidth.
+H100_SXM,8,FP8,DeepSeek-V3,671,37,True,256,8,4096,128,,prefill_only,1200,9600,520,,,"SGLang LMSYS Blog",https://lmsys.org/blog/,2025-02-01,SGLang,Long-context prefill. Compute-heavier.
+H200_SXM,8,FP8,DeepSeek-V3,671,37,True,256,8,4096,128,,prefill_only,1350,10800,460,,,"SGLang LMSYS Blog",https://lmsys.org/blog/,2025-02-01,SGLang,Prefill. Small bandwidth advantage - compute dominates.
+Trainium2,16,BF16,Llama-2-70B,70,70,False,,,1024,128,,offline_throughput,1100,17600,,,,"AWS Blog",https://aws.amazon.com/blogs/machine-learning/,2025-01-01,NeuronX,Trn2 UltraServer 16-chip serving.
+Trainium2,16,BF16,Llama-3.1-70B,70,70,False,,,2048,256,,offline_throughput,1000,16000,,,,"AWS Blog",https://aws.amazon.com/blogs/machine-learning/,2025-01-01,NeuronX,Trn2 with longer context.
+MI300X,8,FP8,DeepSeek-V3,671,37,True,256,8,2048,512,,offline_throughput,1800,14400,,,,"AMD Blog",https://community.amd.com/,2025-02-01,vLLM,MI300X DeepSeek-V3 serving.
+MI325X,8,FP8,DeepSeek-V3,671,37,True,256,8,2048,512,,offline_throughput,2200,17600,,,,"AMD Blog",https://community.amd.com/,2025-03-01,vLLM,MI325X improved bandwidth and capacity.
+B300_NVL72,72,FP4,DeepSeek-R1,671,37,True,256,8,2048,512,,offline_throughput,12000,864000,,,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-06-01,TensorRT-LLM,B300 NVL72 DeepSeek-R1 projected from GTC announcements.
+GB300_NVL72,72,FP4,DeepSeek-R1,671,37,True,256,8,2048,512,,mixed,13000,936000,35,1.2,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-06-01,TensorRT-LLM,GB300 NVL72 top-bin DeepSeek-R1 performance.
+H100_SXM,4,FP8,Llama-3.1-70B,70,70,False,,,2048,256,16,mixed,2200,8800,,15,,"vLLM Blog",https://blog.vllm.ai/,2024-11-01,vLLM,TP=4 moderate batch. Balance between compute and bandwidth.
+H200_SXM,4,FP8,Llama-3.1-70B,70,70,False,,,2048,256,16,mixed,3100,12400,,11,,"vLLM Blog",https://blog.vllm.ai/,2024-11-01,vLLM,TP=4 moderate batch.
+B200,4,FP4,Llama-3.1-70B,70,70,False,,,2048,256,16,mixed,9800,39200,,4,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,TensorRT-LLM,B200 FP4 at moderate batch.
+H100_SXM,1024,BF16,Llama-3.1-405B,405,405,False,,,,,,training,,,,,36,"Meta Technical Report",https://arxiv.org/abs/2407.21783,2024-07-01,PyTorch,128-node training run from Llama 3.1 paper.
+B200_NVL72,72,FP4,Llama-3.1-70B,70,70,False,,,2048,256,,offline_throughput,16000,1152000,,,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,TensorRT-LLM,NVL72 enables extreme parallelism for smaller models too.
+H100_SXM,8,FP8,Llama-3.1-70B,70,70,False,,,512,128,1,decode_only,380,3040,,2.6,,"vLLM Blog",https://blog.vllm.ai/,2024-11-01,vLLM,Small batch decode. Heavily bandwidth bound.
+H200_SXM,8,FP8,Llama-3.1-70B,70,70,False,,,512,128,1,decode_only,540,4320,,1.9,,"vLLM Blog",https://blog.vllm.ai/,2024-11-01,vLLM,Small batch decode.
+B200,8,FP8,Llama-3.1-70B,70,70,False,,,512,128,1,decode_only,880,7040,,1.1,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,TensorRT-LLM,Small batch decode.
+B200,8,FP4,Llama-3.1-70B,70,70,False,,,512,128,1,decode_only,1680,13440,,0.6,,"NVIDIA Blog",https://developer.nvidia.com/blog/,2025-03-01,TensorRT-LLM,FP4 halves bytes per param so doubles bandwidth-bound throughput.

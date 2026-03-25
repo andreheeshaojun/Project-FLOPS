@@ -1,0 +1,17 @@
+chip_name,vendor,architecture,fp8_tflops,fp4_tflops,bf16_tflops,hbm_bw_tbps,hbm_cap_gb,scaleup_bw_tbps,scaleup_domain_size,process_node,tdp_watts,notes
+H100_SXM,NVIDIA,Hopper,1979,,989.5,3.35,80,0.9,8,4nm,700,Dense FP8/BF16 Tensor Core TFLOPS. NVLink4 900GB/s bidi per GPU.
+H200_SXM,NVIDIA,Hopper,1979,,989.5,4.8,141,0.9,8,4nm,700,Same die as H100 with HBM3e upgrade. NVLink4 900GB/s bidi.
+B200,NVIDIA,Blackwell,4500,9000,2250,8.0,192,1.8,8,4nm,1000,Dense TFLOPS. NVLink5 1800GB/s bidi per GPU.
+B200_NVL72,NVIDIA,Blackwell,4500,9000,2250,8.0,192,1.8,72,4nm,1000,B200 in NVL72 config. 72-chip NVLink domain 130TB/s bisection.
+B300,NVIDIA,Blackwell_Ultra,5000,10000,2500,12.0,288,1.8,8,3nm,1200,Estimated dense TFLOPS from GTC 2025 announcements.
+B300_NVL72,NVIDIA,Blackwell_Ultra,5000,10000,2500,12.0,288,1.8,72,3nm,1200,B300 in NVL72 config. 72-chip NVLink domain.
+GB200_NVL72,NVIDIA,Blackwell,4500,9000,2250,8.0,192,1.8,72,4nm,1000,Grace-Blackwell NVL72. Same GPU as B200 + Grace CPU.
+GB300_NVL72,NVIDIA,Blackwell_Ultra,5000,10000,2500,12.0,288,1.8,72,3nm,1200,Grace-Blackwell Ultra NVL72.
+MI300X,AMD,CDNA3,2610,,1307,5.3,192,0.896,8,5nm,750,Dense FP8/BF16. xGMI4 896GB/s bidi per GPU in 8-GPU OAM.
+MI325X,AMD,CDNA3,2610,,1307,6.0,256,0.896,8,5nm,750,Same compute die as MI300X with HBM3e upgrade.
+MI355X,AMD,CDNA4,4500,,2250,8.0,288,0.896,8,3nm,750,Estimated from AMD announcements. CDNA4 architecture.
+TPU_v5p,Google,TPU_v5,459,,459,4.8,95,4.8,256,7nm,250,BF16 only (no FP8 support). ICI interconnect 4.8TB/s per chip.
+TPU_v6e,Google,Trillium,918,,918,4.7,32,4.7,256,5nm,200,Trillium generation. Smaller HBM per chip but large pod sizes.
+TPU_v7,Google,Ironwood,2300,,2300,7.2,128,7.2,256,4nm,300,Ironwood announced at Cloud Next 2025. Estimated specs.
+Trainium2,AWS,Trainium,840,,420,3.7,96,1.6,16,5nm,500,NeuronLink 1.6TB/s. 16 chips per Trn2 UltraServer domain.
+Trainium3,AWS,Trainium,2000,,1000,5.0,192,3.2,64,3nm,600,Estimated from AWS announcements. Larger NeuronLink domain.
