@@ -301,21 +301,41 @@ def plot_hopper_blackwell_speedup(h2b_df: pd.DataFrame):
 
 
 def plot_sensitivity_heatmap(sensitivity_df: pd.DataFrame):
-    """Heatmap of marginal sensitivity (elasticities) per chip."""
+    """Two-panel heatmap: marginal sensitivities and workload-weighted elasticities."""
     if len(sensitivity_df) == 0:
         return
 
-    cols = ["elasticity_FLOPS", "elasticity_MemBW", "elasticity_NetBW", "elasticity_MemCap"]
-    labels = ["FLOPS", "MemBW", "NetBW", "MemCap"]
+    fig, axes = plt.subplots(1, 2, figsize=(18, 8))
 
-    data = sensitivity_df.set_index("chip_name")[cols].copy()
-    data.columns = labels
+    # Panel 1: Marginal sensitivity (dT/dX) — varies by chip hardware and throughput
+    margin_cols = ["dT_dFLOPS_per_TFLOPS", "dT_dMemBW_per_TBps",
+                   "dT_dNetBW_per_TBps", "dT_dMemCap_per_GB"]
+    margin_labels = ["per TFLOPS\n(tok/s)", "per TB/s MemBW\n(tok/s)",
+                     "per TB/s NetBW\n(tok/s)", "per GB MemCap\n(tok/s)"]
 
-    fig, ax = plt.subplots(figsize=(10, 8))
-    sns.heatmap(data, annot=True, fmt=".3f", cmap="RdYlBu_r", center=0,
-                ax=ax, linewidths=0.5, cbar_kws={"label": "Elasticity"})
-    ax.set_title("Throughput Elasticity to Hardware Resources\n(% change in throughput per % change in resource)",
-                 fontsize=12, fontweight="bold")
+    data1 = sensitivity_df.set_index("chip_name")[margin_cols].copy()
+    data1.columns = margin_labels
+
+    sns.heatmap(data1, annot=True, fmt=".1f", cmap="YlOrRd",
+                ax=axes[0], linewidths=0.5,
+                cbar_kws={"label": "tok/s gained per unit"})
+    axes[0].set_title("Marginal Sensitivity (dT/dX)\nThroughput gain per unit of resource added",
+                      fontsize=11, fontweight="bold")
+
+    # Panel 2: Workload-weighted elasticity — varies by chip's workload mix
+    elast_cols = ["weighted_elast_FLOPS", "weighted_elast_MemBW",
+                  "weighted_elast_NetBW", "weighted_elast_MemCap"]
+    elast_labels = ["FLOPS", "MemBW", "NetBW", "MemCap"]
+
+    data2 = sensitivity_df.set_index("chip_name")[elast_cols].copy()
+    data2.columns = elast_labels
+
+    sns.heatmap(data2, annot=True, fmt=".3f", cmap="RdYlBu_r", center=0,
+                ax=axes[1], linewidths=0.5,
+                cbar_kws={"label": "Elasticity"})
+    axes[1].set_title("Workload-Weighted Elasticity\n(exponent weighted by chip's workload mix)",
+                      fontsize=11, fontweight="bold")
+
     plt.tight_layout()
     path = OUTPUT_DIR / "sensitivity_heatmap.png"
     fig.savefig(path, dpi=150, bbox_inches="tight")

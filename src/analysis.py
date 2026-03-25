@@ -180,10 +180,20 @@ def holdout_validation(df: pd.DataFrame, test_frac: float = 0.2, seed: int = 42)
     }
 
 
-def sensitivity_analysis(df: pd.DataFrame, model_result: ModelResult) -> pd.DataFrame:
+def sensitivity_analysis(
+    df: pd.DataFrame,
+    model_result: ModelResult,
+    workload_results: dict[str, ModelResult] | None = None,
+) -> pd.DataFrame:
     """
-    Compute marginal sensitivity: dthroughput/dX for each hardware variable
-    at each chip's operating point using the power-law model.
+    Compute per-chip sensitivity to each hardware resource.
+
+    Two complementary metrics per chip:
+    - Marginal sensitivity (dT/dX): absolute tok/s gained per unit of resource.
+      Varies across chips because each chip has different specs and throughput.
+    - Weighted elasticity: average exponent weighted by the chip's workload mix,
+      using per-workload power-law exponents. Varies across chips because
+      different chips are benchmarked on different workload mixes.
     """
     params = model_result.params
     if "a (FLOPS exponent)" not in params:
@@ -196,9 +206,23 @@ def sensitivity_analysis(df: pd.DataFrame, model_result: ModelResult) -> pd.Data
     e = params["e (P_active exponent)"]
     k = np.exp(params["log_k (intercept)"])
 
+    # Collect per-workload exponents for weighted elasticity
+    wt_exponents = {}
+    if workload_results:
+        for key, res in workload_results.items():
+            if np.isnan(res.r2) or "a (FLOPS exponent)" not in res.params:
+                continue
+            wt_exponents[key] = {
+                "a": res.params["a (FLOPS exponent)"],
+                "b": res.params["b (MemBW exponent)"],
+                "c": res.params["c (NetBW exponent)"],
+                "d": res.params["d (MemCap exponent)"],
+            }
+
     rows = []
     for chip in df["chip_name"].unique():
-        chip_data = df[df["chip_name"] == chip].iloc[0]
+        chip_df = df[df["chip_name"] == chip]
+        chip_data = chip_df.iloc[0]
         F = chip_data["fp_tflops_used"]
         M = chip_data["hbm_bw_tbps"]
         N = chip_data["scaleup_bw_tbps"]
@@ -207,13 +231,36 @@ def sensitivity_analysis(df: pd.DataFrame, model_result: ModelResult) -> pd.Data
 
         base_throughput = k * F**a * M**b * N**c * C**d * P**e
 
-        # dT/dF = a * T / F (from power law derivative)
         dT_dF = a * base_throughput / F if F > 0 else 0
         dT_dM = b * base_throughput / M if M > 0 else 0
         dT_dN = c * base_throughput / N if N > 0 else 0
         dT_dC = d * base_throughput / C if C > 0 else 0
 
-        # Elasticity: % change in throughput per % change in input
+        # Throughput gain from +10% of each resource (comparable across resources)
+        gain_10pct_flops = base_throughput * (1.1**a - 1) if F > 0 else 0
+        gain_10pct_membw = base_throughput * (1.1**b - 1) if M > 0 else 0
+        gain_10pct_netbw = base_throughput * (1.1**c - 1) if N > 0 else 0
+        gain_10pct_memcap = base_throughput * (1.1**d - 1) if C > 0 else 0
+
+        # Weighted elasticity: average exponent weighted by chip's workload distribution
+        wt_counts = chip_df["workload_type"].value_counts(normalize=True)
+        w_a, w_b, w_c, w_d = a, b, c, d  # fallback to global
+        if wt_exponents:
+            w_a = sum(wt_counts.get(wt, 0) * wt_exponents[wt]["a"]
+                      for wt in wt_exponents if wt in wt_counts.index)
+            w_b = sum(wt_counts.get(wt, 0) * wt_exponents[wt]["b"]
+                      for wt in wt_exponents if wt in wt_counts.index)
+            w_c = sum(wt_counts.get(wt, 0) * wt_exponents[wt]["c"]
+                      for wt in wt_exponents if wt in wt_counts.index)
+            w_d = sum(wt_counts.get(wt, 0) * wt_exponents[wt]["d"]
+                      for wt in wt_exponents if wt in wt_counts.index)
+            # Normalize in case not all workloads had models
+            total_w = sum(wt_counts.get(wt, 0) for wt in wt_exponents if wt in wt_counts.index)
+            if total_w > 0:
+                w_a, w_b, w_c, w_d = w_a / total_w, w_b / total_w, w_c / total_w, w_d / total_w
+            else:
+                w_a, w_b, w_c, w_d = a, b, c, d
+
         rows.append({
             "chip_name": chip,
             "base_throughput_pred": base_throughput,
@@ -221,10 +268,14 @@ def sensitivity_analysis(df: pd.DataFrame, model_result: ModelResult) -> pd.Data
             "dT_dMemBW_per_TBps": dT_dM,
             "dT_dNetBW_per_TBps": dT_dN,
             "dT_dMemCap_per_GB": dT_dC,
-            "elasticity_FLOPS": a,
-            "elasticity_MemBW": b,
-            "elasticity_NetBW": c,
-            "elasticity_MemCap": d,
+            "gain_10pct_FLOPS": gain_10pct_flops,
+            "gain_10pct_MemBW": gain_10pct_membw,
+            "gain_10pct_NetBW": gain_10pct_netbw,
+            "gain_10pct_MemCap": gain_10pct_memcap,
+            "weighted_elast_FLOPS": w_a,
+            "weighted_elast_MemBW": w_b,
+            "weighted_elast_NetBW": w_c,
+            "weighted_elast_MemCap": w_d,
         })
 
     return pd.DataFrame(rows)

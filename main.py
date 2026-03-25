@@ -140,7 +140,12 @@ def main():
     best_m4 = results.get("model4_all")
     sensitivity = pd.DataFrame()
     if best_m4 and not np.isnan(best_m4.r2):
-        sensitivity = sensitivity_analysis(inference_df, best_m4)
+        workload_models = {
+            wt: results[f"model4_{wt}"]
+            for wt in ["decode_only", "prefill_only", "offline_throughput", "mixed"]
+            if f"model4_{wt}" in results and not np.isnan(results[f"model4_{wt}"].r2)
+        }
+        sensitivity = sensitivity_analysis(inference_df, best_m4, workload_models)
         if len(sensitivity) > 0:
             print(sensitivity.to_string(index=False))
             sensitivity.to_csv(os.path.join(OUTPUT_DIR, "sensitivity_analysis.csv"), index=False)
